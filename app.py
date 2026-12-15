@@ -128,8 +128,28 @@ html, body, [class*="css"] {
     border-right: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-[data-testid="stSidebar"] * {
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] {
     color: #F8FAFC;
+}
+
+[data-testid="stSidebar"] .sq-muted {
+    color: #94A3B8 !important;
+}
+
+/* Sidebar Alerts (fixes light-mode white box under logo) */
+[data-testid="stSidebar"] [data-testid="stAlert"],
+[data-testid="stSidebar"] [data-testid="stAlertContainer"],
+[data-testid="stSidebar"] [role="alert"] {
+    background-color: #131A2A !important;
+    border: 1px solid rgba(99, 102, 241, 0.45) !important;
+    border-radius: 12px !important;
+    color: #E5E7EB !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stAlert"] p,
+[data-testid="stSidebar"] [data-testid="stAlertContainer"] p,
+[data-testid="stSidebar"] [role="alert"] p {
+    color: #E5E7EB !important;
 }
 
 /* Clean Sidebar Navigation Pills */
@@ -143,58 +163,192 @@ div[data-testid="stSidebar"] div[role="radiogroup"] > label {
     width: 100%;
 }
 
+div[data-testid="stSidebar"] div[role="radiogroup"] > label p,
+div[data-testid="stSidebar"] div[role="radiogroup"] > label span {
+    color: #F8FAFC !important;
+}
+
 div[data-testid="stSidebar"] div[role="radiogroup"] > label:hover {
     border-color: #6366F1;
     background-color: #182136;
+}
+
+div[data-testid="stSidebar"] div[role="radiogroup"] > label:has(input:checked) {
+    background-color: rgba(99, 102, 241, 0.22) !important;
+    border-color: #6366F1 !important;
 }
 
 /* Primary & Secondary Buttons */
 .stButton > button, .stDownloadButton > button, .stFormSubmitButton > button {
     border-radius: 10px !important;
     font-weight: 600 !important;
-    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
     transition: all 0.2s ease !important;
 }
 
-.stButton > button[kind="primary"], .stFormSubmitButton > button[kind="primary"] {
+.stButton > button[kind="primary"], .stFormSubmitButton > button[kind="primary"], .stDownloadButton > button[kind="primary"] {
     background: linear-gradient(135deg, #6366F1 0%, #4F46E5 100%) !important;
     color: #FFFFFF !important;
     border: none !important;
     box-shadow: 0 4px 16px rgba(99, 102, 241, 0.35) !important;
 }
 
-.stButton > button[kind="primary"]:hover, .stFormSubmitButton > button[kind="primary"]:hover {
+.stButton > button[kind="primary"]:hover, .stFormSubmitButton > button[kind="primary"]:hover, .stDownloadButton > button[kind="primary"]:hover {
     transform: translateY(-1px);
     box-shadow: 0 6px 22px rgba(99, 102, 241, 0.5) !important;
 }
 
-.stButton > button[kind="secondary"] {
+.stButton > button[kind="secondary"],
+.stButton > button:not([kind="primary"]),
+.stDownloadButton > button:not([kind="primary"]),
+.stFormSubmitButton > button:not([kind="primary"]) {
     background-color: #131A2A !important;
-    color: #E2E8F0 !important;
+    color: #F8FAFC !important;
+    border: 1px solid rgba(148, 163, 184, 0.28) !important;
 }
 
-.stButton > button[kind="secondary"]:hover {
+.stButton > button[kind="secondary"]:hover,
+.stButton > button:not([kind="primary"]):hover,
+.stDownloadButton > button:not([kind="primary"]):hover {
     border-color: #6366F1 !important;
+    background-color: #182136 !important;
     color: #FFFFFF !important;
 }
 
-/* Inputs, Selectboxes, Textareas */
+.stButton > button:disabled {
+    background-color: #131A2A !important;
+    color: #94A3B8 !important;
+    opacity: 0.75 !important;
+}
+
+/* Forms & All Widget Labels */
+[data-testid="stForm"] {
+    background-color: rgba(19, 26, 42, 0.55) !important;
+    border: 1px solid rgba(255, 255, 255, 0.10) !important;
+    border-radius: 14px !important;
+}
+
+label,
+[data-testid="stWidgetLabel"],
+[data-testid="stWidgetLabel"] p,
+[data-testid="stWidgetLabel"] span,
+.stTextInput label,
+.stTextArea label,
+.stSelectbox label,
+.stMultiSelect label,
+.stDateInput label,
+.stRadio label,
+.stCheckbox label,
+.stCheckbox label p,
+[data-testid="stCheckbox"] label span,
+[data-testid="stCheckbox"] label p,
+.stRadio div[role="radiogroup"] label p,
+[data-testid="stRadio"] label p,
+[data-testid="stRadio"] label span,
+.stFileUploader label,
+.stSelectSlider label {
+    color: #E5E7EB !important;
+}
+
+/* Inputs, Selectboxes, Textareas, Date Inputs */
+[data-baseweb="input"],
 [data-baseweb="input"] > div,
 [data-baseweb="select"] > div,
+[data-baseweb="textarea"],
 [data-baseweb="textarea"] > div,
 .stTextInput input,
 .stTextArea textarea,
 .stDateInput input {
-    background-color: #131A2A !important;
+    background-color: #111827 !important;
     color: #F8FAFC !important;
-    border-color: rgba(255, 255, 255, 0.12) !important;
+    border-color: rgba(148, 163, 184, 0.30) !important;
     border-radius: 10px !important;
+}
+
+[data-baseweb="input"] input,
+[data-baseweb="textarea"] textarea,
+[data-baseweb="select"] input,
+[data-baseweb="select"] span,
+[data-baseweb="select"] div[value] {
+    color: #F8FAFC !important;
+    -webkit-text-fill-color: #F8FAFC !important;
+    caret-color: #F8FAFC !important;
+}
+
+[data-baseweb="input"] > div:focus-within,
+[data-baseweb="select"] > div:focus-within,
+[data-baseweb="textarea"] > div:focus-within {
+    border-color: #6366F1 !important;
+    box-shadow: 0 0 0 1px rgba(99, 102, 241, 0.45) !important;
+}
+
+input::placeholder,
+textarea::placeholder,
+.stTextInput input::placeholder,
+.stTextArea textarea::placeholder,
+[data-baseweb="select"] input::placeholder {
+    color: #9CA3AF !important;
+    -webkit-text-fill-color: #9CA3AF !important;
+    opacity: 1 !important;
+}
+
+[data-baseweb="select"] svg,
+[data-baseweb="input"] svg {
+    color: #CBD5E1 !important;
+    fill: #CBD5E1 !important;
+}
+
+/* Dropdown Popover Menus & Date Calendar */
+[data-baseweb="popover"],
+[data-baseweb="popover"] > div,
+[data-baseweb="menu"],
+[role="listbox"],
+[data-baseweb="calendar"],
+[data-baseweb="calendar"] div {
+    background-color: #111827 !important;
+    color: #F8FAFC !important;
+    border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+[role="option"],
+[data-baseweb="menu"] li {
+    background-color: #111827 !important;
+    color: #E5E7EB !important;
+}
+
+[role="option"]:hover,
+[role="option"][aria-selected="true"],
+[data-baseweb="menu"] li:hover {
+    background-color: #1E293B !important;
+    color: #FFFFFF !important;
 }
 
 [data-baseweb="tag"] {
     background-color: rgba(99, 102, 241, 0.25) !important;
     border: 1px solid rgba(99, 102, 241, 0.45) !important;
     color: #E0E7FF !important;
+}
+
+/* File Uploader Dropzone */
+[data-testid="stFileUploaderDropzone"] {
+    background-color: #111827 !important;
+    border: 1px dashed rgba(99, 102, 241, 0.48) !important;
+    border-radius: 12px !important;
+    color: #E5E7EB !important;
+}
+
+[data-testid="stFileUploaderDropzone"] * {
+    color: #E5E7EB !important;
+}
+
+[data-testid="stFileUploaderDropzone"] small {
+    color: #9CA3AF !important;
+}
+
+[data-testid="stFileUploaderDropzone"] button {
+    background-color: #131A2A !important;
+    color: #F8FAFC !important;
+    border: 1px solid rgba(148, 163, 184, 0.35) !important;
 }
 
 /* Tabs */
@@ -206,8 +360,12 @@ div[data-testid="stSidebar"] div[role="radiogroup"] > label:hover {
     background-color: #131A2A;
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 10px;
-    color: #94A3B8;
+    color: #CBD5E1 !important;
     padding: 8px 16px;
+}
+.stTabs [data-baseweb="tab"]:hover {
+    background-color: #182136;
+    color: #FFFFFF !important;
 }
 .stTabs [aria-selected="true"] {
     background-color: rgba(99, 102, 241, 0.22) !important;
@@ -215,11 +373,58 @@ div[data-testid="stSidebar"] div[role="radiogroup"] > label:hover {
     color: #FFFFFF !important;
 }
 
-/* Expanders & Containers */
+/* Expanders, Alerts, Captions, Markdown & Metrics */
 [data-testid="stExpander"] {
     background-color: #131A2A !important;
     border: 1px solid rgba(255, 255, 255, 0.08) !important;
     border-radius: 12px !important;
+}
+
+[data-testid="stExpander"] summary,
+[data-testid="stExpander"] summary p,
+[data-testid="stExpander"] summary span,
+[data-testid="stExpander"] summary svg,
+[data-testid="stExpanderDetails"] p,
+[data-testid="stExpanderDetails"] li {
+    color: #E5E7EB !important;
+    fill: #E5E7EB !important;
+}
+
+[data-testid="stAlert"],
+[data-testid="stAlertContainer"],
+[role="alert"] {
+    background-color: #131A2A !important;
+    color: #F1F5F9 !important;
+    border-radius: 12px !important;
+}
+
+[data-testid="stAlert"] p,
+[data-testid="stAlert"] div,
+[data-testid="stAlertContainer"] p,
+[role="alert"] p {
+    color: #F1F5F9 !important;
+}
+
+[data-testid="stCaptionContainer"],
+[data-testid="stCaptionContainer"] p,
+.stCaption,
+.stSelectSlider [data-testid="stTickBar"] div {
+    color: #9CA3AF !important;
+}
+
+[data-testid="stMarkdownContainer"] p,
+[data-testid="stMarkdownContainer"] li,
+h1, h2, h3, h4, h5, h6 {
+    color: #F8FAFC;
+}
+
+[data-testid="stMetricLabel"],
+[data-testid="stMetricLabel"] p {
+    color: #9CA3AF !important;
+}
+
+[data-testid="stMetricValue"] {
+    color: #F8FAFC !important;
 }
 
 /* Custom Gaming Cards */
